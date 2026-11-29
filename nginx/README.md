@@ -25,14 +25,15 @@ This generates a random key and writes these files outside git:
 | File | Purpose |
 |------|---------|
 | `/etc/nginx/secrets/ollama_api_key` | Raw secret (mode 600) |
+| `/etc/nginx/conf.d/apikey.conf` | Deployed config with the real key embedded |
 | `/etc/environment.d/ollama.conf` | Exports `OLLAMA_API_KEY` for OpenCode |
-| `/etc/systemd/system/nginx.service.d/env.conf` | Makes `$OLLAMA_API_KEY` available to nginx's own process at runtime |
 
-The key is never hardcoded in this repo. `nginx/conf.d/apikey.conf` compares the incoming `X-API-Key` header against the env-provided `$OLLAMA_API_KEY`, which nginx reads from its systemd service environment — no fragile external include needed.
+How embedding works: `nginx/conf.d/apikey.conf` in this repo is a **template** that contains a placeholder token (`REPLACE_ME_WITH_GENERATED_KEY`) instead of a key, so nothing secret is ever committed. When you run the script, it copies that template to your live path and substitutes the generated key in place via `sed`. Because the value lives directly in the deployed config, nginx can read it at parse time — no environment variable or drop-in required.
 
-Then reload systemd + nginx so it picks up the new env var and vhost:
+To redeploy after pulling an updated template onto a host:
 
 ```bash
+sudo ./setup_ollama_secrets.sh   # regenerates only if missing; re-embeds key into conf
 sudo systemctl daemon-reload && sudo systemctl reload nginx
 ```
 
