@@ -44,10 +44,18 @@ chmod 600 "$KEY_FILE"
 # Embed the real key into the deployed nginx config by replacing the placeholder
 # token in the committed template. This keeps secrets out of git while giving
 # nginx a value it can read directly at parse time (no env var needed).
+#
+# We use awk instead of sed for substitution because the generated key is base64
+# and may contain characters (/ + =) that would break a delimiter-based tool like
+# sed. awk's gsub with the replacement passed via -v treats those literally, so
+# any base64 value embeds cleanly. Without this, a slash inside the key truncates
+# the match and leaves the deployed config empty -> nothing listening on :80.
 TEMPLATE="$(git rev-parse --show-toplevel 2>/dev/null)/nginx/conf.d/apikey.conf"
 [[ -f "$TEMPLATE" ]] || TEMPLATE="./nginx/conf.d/apikey.conf"
+
 if [[ -f "$TEMPLATE" ]]; then
-  sed "s/REPLACE_ME_WITH_GENERATED_KEY/$(cat "$KEY_FILE")/g" "$TEMPLATE" > "$DEPLOYED_CONF"
+  KEY_VAL="$(cat "$KEY_FILE")"
+  awk -v k="$KEY_VAL" '{gsub("REPLACE_ME_WITH_GENERATED_KEY",k); print}' "$TEMPLATE" > "$DEPLOYED_CONF"
 else
   echo "WARNING: could not find the template file; writing $DEPLOYED_CONF empty." >&2
   : > "$DEPLOYED_CONF"
