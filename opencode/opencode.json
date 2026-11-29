@@ -57,7 +57,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "Ollama (smarty pants backup)",
       "options": {
-        "baseURL": "${OLLAMA_BASE_URL:-http://localhost:80/v1}",
+        "baseURL": "${OLLAMA_BASE_URL:-http://ed-smarty-pants:80/v1}",
         "apiKey": "${OLLAMA_API_KEY}"
       },
       "models": {
@@ -163,8 +163,8 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "Ollama (dumb dumb)",
       "options": {
-        "baseURL": "${OLLAMA_BASE_URL:-http://localhost:80/v1}",
-        "apiKey": "${OLLAMA_API_KEY}"
+        "baseURL": "http://dumb-dumb:11434/v1",
+        "apiKey": "ollama"
       },
       "models": {
         "small-gemma4-e4b": {
