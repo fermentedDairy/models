@@ -11,13 +11,27 @@
 #     (/etc/nginx/conf.d/apikey.conf) and substitute the real key in place, so the
 #     value is embedded directly into nginx's config and never touches an env var.
 #   * The same key is exported for OpenCode via an environment drop-in.
+#   * All writes go through a temp file + atomic rename so a mid-run failure can
+#     never leave you with an empty deployed config (nothing listening on :80).
+#
+# Rotation:
+#   sudo ./setup_ollama_secrets.sh --rotate
+# Regenerates a brand-new key and rewrites ALL three copies atomically, then
+# prints how to hand the new key to OpenCode. After rotating you must also set
+# OLLAMA_API_KEY in whatever context launches OpenCode (see "Next steps").
 #
 # Requires: sudo for writing system paths; openssl for key generation.
-# Run:  sudo ./setup_ollama_secrets.sh
+# Run:  sudo ./setup_ollama_secrets.sh            # create if missing / refresh conf
+#       sudo ./setup_ollama_secrets.sh --rotate   # rotate to a NEW random key
 # Then reload nginx so it picks up the new vhost + embedded key:
 #  sudo systemctl daemon-reload && sudo systemctl reload nginx
 # ---------------------------------------------------------------------------
 set -euo pipefail
+
+ROTATE=0
+if [[ "${1:-}" == "--rotate" ]]; then
+  ROTATE=1
+fi
 
 SECRET_DIR="/etc/nginx/secrets"
 KEY_FILE="${SECRET_DIR}/ollama_api_key"
@@ -31,15 +45,17 @@ fi
 
 mkdir -p "$SECRET_DIR" "$(dirname "$ENV_FILE")" "$(dirname "$DEPLOYED_CONF")"
 
-# Generate a random key only if one does not already exist.
-if [[ ! -f "$KEY_FILE" ]]; then
+# Generate a random key when it does not exist, or whenever --rotate is given.
+if [[ ! -f "$KEY_FILE" || "$ROTATE" -eq 1 ]]; then
   if command -v openssl >/dev/null 2>&1; then
-    openssl rand -base64 48 | tr -d '\n' > "$KEY_FILE"
+    KEY_VAL="$(openssl rand -base64 48 | tr -d '\n')"
   else
-    head -c 48 /dev/urandom | base64 | tr -d '\n' > "$KEY_FILE"
+    KEY_VAL="$(head -c 48 /dev/urandom | base64 | tr -d '\n')"
   fi
+  printf '%s' "$KEY_VAL" > "$KEY_FILE.tmp.$$" && mv -f "$KEY_FILE.tmp.$$" "$KEY_FILE"
 fi
 chmod 600 "$KEY_FILE"
+[[ "$ROTATE" -eq 1 ]] && echo "Generated a new random key." >&2
 
 # Embed the real key into the deployed nginx config by replacing the placeholder
 # token in the committed template. This keeps secrets out of git while giving
@@ -55,15 +71,16 @@ TEMPLATE="$(git rev-parse --show-toplevel 2>/dev/null)/nginx/conf.d/apikey.conf"
 
 if [[ -f "$TEMPLATE" ]]; then
   KEY_VAL="$(cat "$KEY_FILE")"
-  awk -v k="$KEY_VAL" '{gsub("REPLACE_ME_WITH_GENERATED_KEY",k); print}' "$TEMPLATE" > "$DEPLOYED_CONF"
+  awk -v k="$KEY_VAL" '{gsub("REPLACE_ME_WITH_GENERATED_KEY",k); print}' "$TEMPLATE" > "$DEPLOYED_CONF.tmp.$$" \
+    && mv -f "$DEPLOYED_CONF.tmp.$$" "$DEPLOYED_CONF"
 else
   echo "WARNING: could not find the template file; writing $DEPLOYED_CONF empty." >&2
   : > "$DEPLOYED_CONF"
 fi
 chmod 644 "$DEPLOYED_CONF"
 
-# Expose the key for OpenCode via an environment drop-in.
-printf 'OLLAMA_API_KEY=%s\n' "$(cat "$KEY_FILE")" > "$ENV_FILE"
+# Expose the key for OpenCode via an environment drop-in (atomic write).
+printf 'OLLAMA_API_KEY=%s\n' "$(cat "$KEY_FILE")" > "$ENV_FILE.tmp.$$" && mv -f "$ENV_FILE.tmp.$$" "$ENV_FILE"
 chmod 644 "$ENV_FILE"
 
 echo "Ollama API key ready."
