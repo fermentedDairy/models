@@ -20,15 +20,17 @@ Run once as root on the host that runs nginx + Ollama:
 sudo ./setup_ollama_secrets.sh
 ```
 
-This generates a random key and writes three files outside git:
+This generates a random key and writes these files outside git:
 
 | File | Purpose |
 |------|---------|
 | `/etc/nginx/secrets/ollama_api_key` | Raw secret (mode 600) |
-| `/etc/nginx/secrets/ollama_api_key.inc` | nginx `set $ollama_api_key "…";` include consumed by `apikey.conf` |
 | `/etc/environment.d/ollama.conf` | Exports `OLLAMA_API_KEY` for OpenCode |
+| `/etc/systemd/system/nginx.service.d/env.conf` | Makes `$OLLAMA_API_KEY` available to nginx's own process at runtime |
 
-Then reload nginx so it picks up the vhost and include:
+The key is never hardcoded in this repo. `nginx/conf.d/apikey.conf` compares the incoming `X-API-Key` header against the env-provided `$OLLAMA_API_KEY`, which nginx reads from its systemd service environment — no fragile external include needed.
+
+Then reload systemd + nginx so it picks up the new env var and vhost:
 
 ```bash
 sudo systemctl daemon-reload && sudo systemctl reload nginx

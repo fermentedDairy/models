@@ -3,5 +3,5 @@
 /ollama/benchmark
 /hugging-face/models
 
-# Secrets are written to /etc/nginx/secrets by setup_ollama_secrets.sh, which
-# lives OUTSIDE the repo so nothing sensitive can be committed to GitHub.
+# Secrets are generated on-host by setup_ollama_secrets.sh into /etc paths,
+# which live OUTSIDE the repo so nothing sensitive can be committed to GitHub.
