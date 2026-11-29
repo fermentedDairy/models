@@ -2,3 +2,6 @@
 /docker
 /ollama/benchmark
 /hugging-face/models
+
+# Secrets are written to /etc/nginx/secrets by setup_ollama_secrets.sh, which
+# lives OUTSIDE the repo so nothing sensitive can be committed to GitHub.

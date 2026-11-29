@@ -2,8 +2,8 @@
 ### Anything between here and the comment below will become the contents of the drop-in file
 
 [Service]
-# Exposes over the LAN
-Environment="OLLAMA_HOST=0.0.0.0"
+# Bound to loopback only - nginx enforces auth before traffic reaches Ollama (see README)
+Environment="OLLAMA_HOST=127.0.0.1"
 Environment="OLLAMA_ORIGINS=*"
 #Prevent model unloading (quicker response times if not switching models)
 Environment="OLLAMA_KEEP_ALIVE=-1"
