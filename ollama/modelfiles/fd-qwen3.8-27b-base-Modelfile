@@ -1,4 +1,4 @@
-FROM qwen3.8:27b
+FROM hf.co/fermentedDairy/Qwen3.8-27B-GGUF-Text-Only:UD-Q4_K_M
 
 # Cap max generation length per turn so runaway file writes terminate cleanly
 PARAMETER num_predict 8192
