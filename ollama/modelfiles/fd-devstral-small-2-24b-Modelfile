@@ -1,4 +1,4 @@
-FROM devstral-small-2:24b
+FROM hf.co/fermentedDairy/Devstral-Small-2-24B-Instruct-2512-GGUF-Text-Only:Q4_K_M
 
 # Hardware & Context Tuning (Arc Pro B60 24GB + q8_0 KV Cache)
 # 24B Q4_K_M takes ~14.5 GB, leaving ~8 GB free for a full 64K context window

@@ -1,5 +1,5 @@
 # Pull the text-only GGUF directly to avoid bundling the multimodal vision encoder
-FROM hf.co/InternScience/Agents-A1-Q4_K_M-GGUF
+FROM ollama run hf.co/fermentedDairy/Agents-A1-Q4_K_M-GGUF-Text-Only:Q4_K_M
 
 # Hardware & Jitter Protection (Arc Pro B60 22.7 GiB usable + q8_0 KV Cache)
 PARAMETER num_ctx 16384
