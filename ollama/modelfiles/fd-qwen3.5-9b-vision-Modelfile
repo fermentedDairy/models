@@ -1,4 +1,4 @@
-FROM ollama run hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M
+FROM hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M
 
 # Hardware & VRAM Tuning (Arc Pro B60 22.7 GiB usable + q8_0 KV Cache)
 # 9B dense takes ~6 GB, leaving ~16+ GiB free—32768 fits 100% GPU effortlessly
