@@ -1,4 +1,4 @@
-FROM gpt-oss:20b
+FROM hf.co/unsloth/gpt-oss-20b-GGUF:UD-Q4_K_XL
 
 # Hardware & VRAM Tuning (Arc Pro B60 22.7 GiB usable + q8_0 KV Cache)
 # ~12.1–13.5 GB MXFP4/Q4 footprint leaves ~9–10 GiB free—65536 fits 100% GPU with massive repo headroom
