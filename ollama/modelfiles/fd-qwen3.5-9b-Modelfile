@@ -1,4 +1,4 @@
-FROM qwen3.5:9b
+FROM ollama/modelfiles/fd-qwen3.5-9b-Modelfile
 
 # Hardware & VRAM Tuning (Arc Pro B60 22.7 GiB usable + q8_0 KV Cache)
 # 9B dense takes ~6 GB, leaving ~16+ GiB free—32768 fits 100% GPU effortlessly
@@ -21,4 +21,5 @@ SYSTEM """You are a fast, precise software engineering agent operating inside a 
 - Follow tool-calling JSON schemas strictly and never invent parameters.
 - Make minimal, surgical edits rather than rewriting entire files unless requested.
 - Keep responses concise and verify changes before concluding.
+/no_think"""
 /no_think"""
