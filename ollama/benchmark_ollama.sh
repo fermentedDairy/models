@@ -37,6 +37,17 @@ else
     MODELS="$*"
 fi
 
+# Filter out any models whose name ends with "-base" (e.g. base quantized variants)
+FILTERED_MODELS=""
+for MODEL in $MODELS; do
+    if [[ "$MODEL" == *-base ]]; then
+        echo "Skipping base model: $MODEL" >&2
+        continue
+    fi
+    FILTERED_MODELS="$FILTERED_MODELS $MODEL"
+done
+MODELS="$(echo "$FILTERED_MODELS" | xargs)"
+
 mkdir -p benchmark
 
 if [ -z "$MODELS" ]; then

@@ -1,4 +1,4 @@
-FROM qwen3.5:4b
+FROM ollama run hf.co/fermentedDairy/Qwen3.5-4B-GGUF-Text-Only:Q4_K_M
 
 # Hardware & Stutter Prevention (Arc Pro B60 + SYCL)
 # Dropping num_ctx from 128000 to 16384 avoids huge KV-cache attention stalls on fast 4B layers
