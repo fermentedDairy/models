@@ -55,9 +55,9 @@
   "provider": {
     "ollama_smart": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (smarty pants backup)",
+      "name": "Ollama (smarty pants)",
       "options": {
-        "baseURL": "http://ed-smarty-pants:80/v1",
+        "baseURL": "http://ed-smarty-pants:80/ollama/v1",
         "headers": {
           "X-API-Key": "{env:OLLAMA_API_KEY}"
         }
