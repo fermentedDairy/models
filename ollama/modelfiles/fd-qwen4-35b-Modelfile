@@ -1,7 +1,7 @@
 FROM qwen4:35b-a3b-q4_K_M
 
 # Keep KV cache manageable given 32 GB system RAM + 24 GB VRAM
-PARAMETER num_ctx 12288
+PARAMETER num_ctx 32768
 
 # Adjust to physical CPU cores (leave 2-4 cores free for OS & SYCL host threads)
 PARAMETER num_thread 8
@@ -15,4 +15,3 @@ PARAMETER repeat_last_n 128
 
 # Optional: cap max output tokens per turn if you run long agent/reasoning loops
 # PARAMETER num_predict 2048
-PARAMETER draft_num_predict 1
