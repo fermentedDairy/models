@@ -15,3 +15,5 @@ PARAMETER repeat_last_n 128
 
 # Optional: cap max output tokens per turn if you run long agent/reasoning loops
 # PARAMETER num_predict 2048
+
+PARAMETER draft_num_predict 2

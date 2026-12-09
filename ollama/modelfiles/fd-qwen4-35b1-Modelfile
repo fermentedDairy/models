@@ -1,3 +1,0 @@
-FROM fd-qwen4-35b:latest
-
-PARAMETER draft_num_predict 1
