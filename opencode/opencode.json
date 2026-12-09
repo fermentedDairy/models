@@ -115,7 +115,7 @@
           "name": "Ornith 1.5 35B-A3B (Agentic • Big Context)",
           "tool_call": true,
           "limit": {
-            "context": 131072,
+            "context": 98304,
             "output": 8192
           }
         },
