@@ -1,5 +1,5 @@
 # Ollama Model Benchmark Results
-Date: Wed Dec  9 19:27:22 UTC 2026
+Date: Thu Dec 10 05:52:50 UTC 2026
 System Specs:
 - CPU:                              AMD Ryzen 5 5500
 - RAM: 30Gi
@@ -43,17 +43,17 @@ fd-agents-A1-35B:latest    3fd776e5a86e    21 GB    100% GPU     16384      llam
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .197973 | 464.71 | 79.31 | 506 token(s) |
-| 2 | .061126 | 65.44 | 78.92 | 320 token(s) |
-| 3 | .055860 | 71.61 | 79.04 | 268 token(s) |
-| Average | .1049 | 200.58 | 79.09 | 364 |
+| 1 | .203567 | 451.94 | 79.30 | 175 token(s) |
+| 2 | .059902 | 66.78 | 79.20 | 969 token(s) |
+| 3 | .057041 | 70.12 | 78.27 | 266 token(s) |
+| Average | .1068 | 196.28 | 78.92 | 470 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 78.92 |
-| Max Token Rate (tokens/s) | 79.31 |
-| Jitter (tokens/s) | .39 |
+| Min Token Rate (tokens/s) | 78.27 |
+| Max Token Rate (tokens/s) | 79.30 |
+| Jitter (tokens/s) | 1.03 |
 
 
 ### fd-agents-A1-35B-vision
@@ -67,17 +67,17 @@ fd-agents-A1-35B-vision:latest    2c143259d938    21 GB    100% GPU     16384   
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .193338 | 475.85 | 78.87 | 446 token(s) |
-| 2 | .059044 | 67.75 | 79.14 | 552 token(s) |
-| 3 | .055776 | 71.72 | 80.34 | 722 token(s) |
-| Average | .1027 | 205.10 | 79.45 | 573 |
+| 1 | .194581 | 472.81 | 80.70 | 207 token(s) |
+| 2 | .060312 | 66.32 | 79.53 | 509 token(s) |
+| 3 | .056600 | 70.67 | 80.23 | 863 token(s) |
+| Average | .1038 | 203.26 | 80.15 | 526 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 78.87 |
-| Max Token Rate (tokens/s) | 80.34 |
-| Jitter (tokens/s) | 1.47 |
+| Min Token Rate (tokens/s) | 79.53 |
+| Max Token Rate (tokens/s) | 80.70 |
+| Jitter (tokens/s) | 1.17 |
 
 
 ### fd-devstral-small-2-24b
@@ -91,17 +91,17 @@ fd-devstral-small-2-24b:latest    6c794460d289    20 GB    100% GPU     65536   
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .063835 | 360.30 | 27.00 | 175 token(s) |
-| 2 | .037979 | 26.33 | 27.20 | 174 token(s) |
-| 3 | .038252 | 26.14 | 27.20 | 174 token(s) |
-| Average | .0466 | 137.59 | 27.13 | 174 |
+| 1 | .061148 | 376.14 | 26.87 | 174 token(s) |
+| 2 | .037948 | 26.35 | 27.21 | 174 token(s) |
+| 3 | .038276 | 26.13 | 27.17 | 175 token(s) |
+| Average | .0457 | 142.87 | 27.08 | 174 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 27.00 |
-| Max Token Rate (tokens/s) | 27.20 |
-| Jitter (tokens/s) | .20 |
+| Min Token Rate (tokens/s) | 26.87 |
+| Max Token Rate (tokens/s) | 27.21 |
+| Jitter (tokens/s) | .34 |
 
 
 ### fd-devstral-small-2-24b-vision
@@ -115,17 +115,17 @@ fd-devstral-small-2-24b-vision:latest    738dce01ba0b    20 GB    100% GPU     6
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .058647 | 392.18 | 27.21 | 174 token(s) |
-| 2 | .037810 | 26.45 | 27.18 | 206 token(s) |
-| 3 | .037933 | 26.36 | 27.19 | 170 token(s) |
-| Average | .0447 | 148.33 | 27.19 | 183 |
+| 1 | .058819 | 391.03 | 27.21 | 174 token(s) |
+| 2 | .037677 | 26.54 | 27.19 | 174 token(s) |
+| 3 | .037919 | 26.37 | 27.19 | 175 token(s) |
+| Average | .0448 | 147.98 | 27.19 | 174 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 27.18 |
+| Min Token Rate (tokens/s) | 27.19 |
 | Max Token Rate (tokens/s) | 27.21 |
-| Jitter (tokens/s) | .03 |
+| Jitter (tokens/s) | .02 |
 
 
 ### fd-gpt-oss-20b
@@ -139,17 +139,17 @@ fd-gpt-oss-20b:latest    e98cecbb2528    11 GB    100% GPU     65536      llamac
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .216136 | 106.41 | 67.85 | 342 token(s) |
-| 2 | .016703 | 59.87 | 67.52 | 267 token(s) |
-| 3 | .017350 | 57.64 | 67.56 | 324 token(s) |
-| Average | .0833 | 74.64 | 67.64 | 311 |
+| 1 | .185223 | 124.17 | 67.76 | 303 token(s) |
+| 2 | .016636 | 60.11 | 67.87 | 254 token(s) |
+| 3 | .017695 | 56.51 | 67.99 | 316 token(s) |
+| Average | .0731 | 80.26 | 67.87 | 291 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 67.52 |
-| Max Token Rate (tokens/s) | 67.85 |
-| Jitter (tokens/s) | .33 |
+| Min Token Rate (tokens/s) | 67.76 |
+| Max Token Rate (tokens/s) | 67.99 |
+| Jitter (tokens/s) | .23 |
 
 
 ### fd-ornith1.5-35b-bigC
@@ -163,17 +163,17 @@ fd-ornith1.5-35b-bigC:latest    a9a99691a8ce    22 GB    100% GPU     98304     
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .239910 | 395.98 | 63.98 | 134 token(s) |
-| 2 | .065287 | 61.27 | 76.16 | 121 token(s) |
-| 3 | .056316 | 71.03 | 79.59 | 176 token(s) |
-| Average | .1205 | 176.09 | 73.24 | 143 |
+| 1 | .218063 | 435.65 | 78.70 | 148 token(s) |
+| 2 | .060731 | 65.86 | 77.56 | 239 token(s) |
+| 3 | .056152 | 71.24 | 79.25 | 151 token(s) |
+| Average | .1116 | 190.91 | 78.50 | 179 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 63.98 |
-| Max Token Rate (tokens/s) | 79.59 |
-| Jitter (tokens/s) | 15.61 |
+| Min Token Rate (tokens/s) | 77.56 |
+| Max Token Rate (tokens/s) | 79.25 |
+| Jitter (tokens/s) | 1.69 |
 
 
 ### fd-ornith1.5-35b-smallC
@@ -187,17 +187,17 @@ fd-ornith1.5-35b-smallC:latest    9316caa027ce    21 GB    100% GPU     16384   
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .197922 | 479.99 | 79.06 | 222 token(s) |
-| 2 | .061672 | 64.86 | 79.20 | 114 token(s) |
-| 3 | .055788 | 71.70 | 80.15 | 163 token(s) |
-| Average | .1051 | 205.51 | 79.47 | 166 |
+| 1 | .196776 | 482.78 | 79.04 | 141 token(s) |
+| 2 | .061467 | 65.08 | 78.74 | 201 token(s) |
+| 3 | .056085 | 71.32 | 78.93 | 138 token(s) |
+| Average | .1047 | 206.39 | 78.90 | 160 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 79.06 |
-| Max Token Rate (tokens/s) | 80.15 |
-| Jitter (tokens/s) | 1.09 |
+| Min Token Rate (tokens/s) | 78.74 |
+| Max Token Rate (tokens/s) | 79.04 |
+| Jitter (tokens/s) | .30 |
 
 
 ### fd-ornith1.5-35b-vision-bigC
@@ -211,17 +211,17 @@ fd-ornith1.5-35b-vision-bigC:latest    a94a205d691f    22 GB    100% GPU     983
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .191232 | 496.78 | 79.24 | 128 token(s) |
-| 2 | .061717 | 64.81 | 79.09 | 111 token(s) |
-| 3 | .056200 | 71.17 | 78.88 | 186 token(s) |
-| Average | .1030 | 210.92 | 79.07 | 141 |
+| 1 | .195290 | 486.46 | 80.57 | 161 token(s) |
+| 2 | .058976 | 67.82 | 80.51 | 125 token(s) |
+| 3 | .055463 | 72.12 | 80.69 | 137 token(s) |
+| Average | .1032 | 208.80 | 80.59 | 141 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 78.88 |
-| Max Token Rate (tokens/s) | 79.24 |
-| Jitter (tokens/s) | .36 |
+| Min Token Rate (tokens/s) | 80.51 |
+| Max Token Rate (tokens/s) | 80.69 |
+| Jitter (tokens/s) | .18 |
 
 
 ### fd-ornith1.5-35b-vision-smallC
@@ -235,17 +235,17 @@ fd-ornith1.5-35b-vision-smallC:latest    8378dfa2f13e    21 GB    100% GPU     1
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .191007 | 497.36 | 80.71 | 112 token(s) |
-| 2 | .060989 | 65.59 | 80.57 | 150 token(s) |
-| 3 | .056246 | 71.12 | 80.60 | 111 token(s) |
-| Average | .1027 | 211.35 | 80.62 | 124 |
+| 1 | .198497 | 478.60 | 78.75 | 137 token(s) |
+| 2 | .058107 | 68.84 | 78.69 | 148 token(s) |
+| 3 | .055979 | 71.46 | 78.72 | 147 token(s) |
+| Average | .1041 | 206.30 | 78.72 | 144 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 80.57 |
-| Max Token Rate (tokens/s) | 80.71 |
-| Jitter (tokens/s) | .14 |
+| Min Token Rate (tokens/s) | 78.69 |
+| Max Token Rate (tokens/s) | 78.75 |
+| Jitter (tokens/s) | .06 |
 
 
 ### fd-qwen3-coder-30b-bigC
@@ -259,17 +259,17 @@ fd-qwen3-coder-30b-bigC:latest    a3e97e392925    22 GB    100% GPU     81920   
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .070091 | 356.68 | 84.65 | 190 token(s) |
-| 2 | .012146 | 82.33 | 82.75 | 190 token(s) |
-| 3 | .012197 | 81.99 | 84.00 | 194 token(s) |
-| Average | .0314 | 173.66 | 83.80 | 191 |
+| 1 | .089733 | 278.60 | 80.71 | 189 token(s) |
+| 2 | .012213 | 81.88 | 83.26 | 190 token(s) |
+| 3 | .012222 | 81.82 | 84.74 | 190 token(s) |
+| Average | .0380 | 147.43 | 82.90 | 189 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 82.75 |
-| Max Token Rate (tokens/s) | 84.65 |
-| Jitter (tokens/s) | 1.90 |
+| Min Token Rate (tokens/s) | 80.71 |
+| Max Token Rate (tokens/s) | 84.74 |
+| Jitter (tokens/s) | 4.03 |
 
 
 ### fd-qwen3-coder-30b-smallC
@@ -283,17 +283,17 @@ fd-qwen3-coder-30b-smallC:latest    fa22b9773a86    20 GB    100% GPU     32768 
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .068251 | 366.29 | 85.78 | 190 token(s) |
-| 2 | .012122 | 82.49 | 84.79 | 190 token(s) |
-| 3 | .012129 | 82.45 | 82.70 | 190 token(s) |
-| Average | .0308 | 177.07 | 84.42 | 190 |
+| 1 | .068102 | 367.10 | 85.30 | 190 token(s) |
+| 2 | .012195 | 82.00 | 84.94 | 190 token(s) |
+| 3 | .012457 | 80.28 | 84.93 | 190 token(s) |
+| Average | .0309 | 176.46 | 85.05 | 190 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 82.70 |
-| Max Token Rate (tokens/s) | 85.78 |
-| Jitter (tokens/s) | 3.08 |
+| Min Token Rate (tokens/s) | 84.93 |
+| Max Token Rate (tokens/s) | 85.30 |
+| Jitter (tokens/s) | .37 |
 
 
 ### fd-qwen3.5-4b
@@ -307,17 +307,17 @@ fd-qwen3.5-4b:latest    c1213f70827f    3.3 GB    100% GPU     16384      llamac
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .071030 | 1098.13 | 92.57 | 651 token(s) |
-| 2 | .041096 | 97.33 | 92.10 | 1542 token(s) |
-| 3 | .037067 | 107.91 | 92.86 | 934 token(s) |
-| Average | .0497 | 434.45 | 92.51 | 1042 |
+| 1 | .067711 | 1151.95 | 92.71 | 1038 token(s) |
+| 2 | .039157 | 102.15 | 92.16 | 990 token(s) |
+| 3 | .036160 | 110.62 | 92.82 | 1202 token(s) |
+| Average | .0476 | 454.90 | 92.56 | 1076 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 92.10 |
-| Max Token Rate (tokens/s) | 92.86 |
-| Jitter (tokens/s) | .76 |
+| Min Token Rate (tokens/s) | 92.16 |
+| Max Token Rate (tokens/s) | 92.82 |
+| Jitter (tokens/s) | .66 |
 
 
 ### fd-qwen3.5-4b-vision
@@ -331,17 +331,17 @@ fd-qwen3.5-4b-vision:latest    a88d03d056df    3.5 GB    100% GPU     16384     
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .067600 | 1153.85 | 92.92 | 701 token(s) |
-| 2 | .042119 | 94.97 | 92.73 | 1083 token(s) |
-| 3 | .036410 | 109.86 | 92.06 | 459 token(s) |
-| Average | .0487 | 452.89 | 92.57 | 747 |
+| 1 | .067674 | 1152.58 | 92.96 | 928 token(s) |
+| 2 | .042471 | 94.18 | 92.00 | 982 token(s) |
+| 3 | .036078 | 110.87 | 92.94 | 747 token(s) |
+| Average | .0487 | 452.54 | 92.63 | 885 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 92.06 |
-| Max Token Rate (tokens/s) | 92.92 |
-| Jitter (tokens/s) | .86 |
+| Min Token Rate (tokens/s) | 92.00 |
+| Max Token Rate (tokens/s) | 92.96 |
+| Jitter (tokens/s) | .96 |
 
 
 ### fd-qwen3.5-9b
@@ -355,17 +355,17 @@ fd-qwen3.5-9b:latest    d5a2ba6821ae    6.1 GB    100% GPU     32768      llamac
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .234078 | 401.58 | 61.18 | 189 token(s) |
-| 2 | .044567 | 89.75 | 62.28 | 189 token(s) |
-| 3 | .044512 | 89.86 | 62.19 | 186 token(s) |
-| Average | .1077 | 193.73 | 61.88 | 188 |
+| 1 | .189410 | 496.28 | 62.40 | 189 token(s) |
+| 2 | .045237 | 88.42 | 62.37 | 189 token(s) |
+| 3 | .042336 | 94.48 | 62.34 | 191 token(s) |
+| Average | .0923 | 226.39 | 62.37 | 189 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 61.18 |
-| Max Token Rate (tokens/s) | 62.28 |
-| Jitter (tokens/s) | 1.10 |
+| Min Token Rate (tokens/s) | 62.34 |
+| Max Token Rate (tokens/s) | 62.40 |
+| Jitter (tokens/s) | .06 |
 
 
 ### fd-qwen3.5-9b-vision
@@ -379,17 +379,17 @@ fd-qwen3.5-9b-vision:latest    9a0bbe1f1a4b    6.3 GB    100% GPU     32768     
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .185427 | 506.94 | 62.60 | 189 token(s) |
-| 2 | .044429 | 90.03 | 62.44 | 191 token(s) |
-| 3 | .042711 | 93.65 | 62.44 | 191 token(s) |
-| Average | .0908 | 230.20 | 62.49 | 190 |
+| 1 | .184091 | 510.62 | 62.26 | 189 token(s) |
+| 2 | .048500 | 82.47 | 62.48 | 191 token(s) |
+| 3 | .042836 | 93.38 | 62.20 | 191 token(s) |
+| Average | .0918 | 228.82 | 62.31 | 190 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 62.44 |
-| Max Token Rate (tokens/s) | 62.60 |
-| Jitter (tokens/s) | .16 |
+| Min Token Rate (tokens/s) | 62.20 |
+| Max Token Rate (tokens/s) | 62.48 |
+| Jitter (tokens/s) | .28 |
 
 
 ### fd-qwen3.8-27b-bigC
@@ -403,16 +403,16 @@ fd-qwen3.8-27b-bigC:latest    2b02f6aeb6eb    19 GB    100% GPU     98304      l
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .703146 | 203.37 | 17.29 | 224 token(s) |
-| 2 | .134136 | 29.82 | 17.34 | 145 token(s) |
-| 3 | .129031 | 31.00 | 17.26 | 340 token(s) |
-| Average | .3221 | 88.06 | 17.29 | 236 |
+| 1 | .696728 | 205.25 | 17.19 | 643 token(s) |
+| 2 | .131663 | 30.38 | 17.27 | 315 token(s) |
+| 3 | .128743 | 31.07 | 17.22 | 766 token(s) |
+| Average | .3190 | 88.90 | 17.22 | 574 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 17.26 |
-| Max Token Rate (tokens/s) | 17.34 |
+| Min Token Rate (tokens/s) | 17.19 |
+| Max Token Rate (tokens/s) | 17.27 |
 | Jitter (tokens/s) | .08 |
 
 
@@ -427,17 +427,17 @@ fd-qwen3.8-27b-smallC:latest    60bc0eac65ce    17 GB    100% GPU     32768     
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .701109 | 203.96 | 17.26 | 691 token(s) |
-| 2 | .133806 | 29.89 | 17.27 | 546 token(s) |
-| 3 | .128764 | 31.06 | 17.27 | 556 token(s) |
-| Average | .3212 | 88.30 | 17.26 | 597 |
+| 1 | .693898 | 206.08 | 17.25 | 569 token(s) |
+| 2 | .131282 | 30.47 | 17.26 | 439 token(s) |
+| 3 | .128735 | 31.07 | 17.32 | 180 token(s) |
+| Average | .3179 | 89.20 | 17.27 | 396 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 17.26 |
-| Max Token Rate (tokens/s) | 17.27 |
-| Jitter (tokens/s) | .01 |
+| Min Token Rate (tokens/s) | 17.25 |
+| Max Token Rate (tokens/s) | 17.32 |
+| Jitter (tokens/s) | .07 |
 
 
 ### fd-qwen4-35b
@@ -445,22 +445,22 @@ fd-qwen3.8-27b-smallC:latest    60bc0eac65ce    17 GB    100% GPU     32768     
 #### Model Statistics
 
 ```
-NAME                   ID              SIZE     PROCESSOR    CONTEXT    RUNNER      UNTIL   
-fd-qwen4-35b:latest    caa08e2a9ba9    22 GB    100% GPU     12288      llamacpp    Forever    
+NAME                   ID              SIZE     PROCESSOR          CONTEXT    RUNNER      UNTIL   
+fd-qwen4-35b:latest    9625f001fcb4    36 GB    39%/61% CPU/GPU    32768      llamacpp    Forever    
 ```
 
 | Run | Prompt Eval Time (s) | Prompt Eval Rate (tokens/s) | Eval Rate (tokens/s) | Total Tokens (tokens) |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | .261130 | 160.84 | 51.21 | 413 token(s) |
-| 2 | .095444 | 41.91 | 52.93 | 323 token(s) |
-| 3 | .090626 | 44.14 | 49.02 | 499 token(s) |
-| Average | .1490 | 82.29 | 51.05 | 411 |
+| 1 | .821920 | 51.10 | 45.55 | 432 token(s) |
+| 2 | .098828 | 40.47 | 50.70 | 335 token(s) |
+| 3 | .093015 | 43.00 | 52.06 | 493 token(s) |
+| Average | .3379 | 44.85 | 49.43 | 420 |
 
 #### Performance Metrics
 | Metric | Value |
 | :--- | :--- |
-| Min Token Rate (tokens/s) | 49.02 |
-| Max Token Rate (tokens/s) | 52.93 |
-| Jitter (tokens/s) | 3.91 |
+| Min Token Rate (tokens/s) | 45.55 |
+| Max Token Rate (tokens/s) | 52.06 |
+| Jitter (tokens/s) | 6.51 |
 
 
