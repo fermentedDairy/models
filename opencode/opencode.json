@@ -95,6 +95,14 @@
             "output": 8192
           }
         },
+        "fd-qwen4-35b": {
+          "name": "Qwen4 35B-A3B (Fast MoE • 54 t/s)",
+          "tool_call": true,
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
         "fd-agents-A1-35B": {
           "name": "Agents-A1 35B-A3B (Tool Specialist)",
           "tool_call": true,
