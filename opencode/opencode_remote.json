@@ -6,7 +6,7 @@
     "subagent_depth": 6
   },
   "plugins": [
-    "/home/edward-cheesman/opencode-v2-lsp-support"
+    "~/opencode-v2-lsp-support"
   ],
   "lsp": {
     "kotlin-lsp": {
@@ -67,7 +67,7 @@
       },
       "models": {
         "fd-qwen3-coder-30b": {
-          "name": "Qwen3 Coder 30B (Fall Back \u2022 Low Context)",
+          "name": "Qwen3 Coder 30B (Fall Back • Low Context)",
           "tool_call": true,
           "limit": {
             "context": 32768,
@@ -75,7 +75,7 @@
           }
         },
         "fd-qwen3-coder-30b-ctx": {
-          "name": "Qwen3 Coder 30B (Fall Back \u2022 High Context)",
+          "name": "Qwen3 Coder 30B (Fall Back • High Context)",
           "tool_call": true,
           "limit": {
             "context": 81920,
@@ -83,7 +83,7 @@
           }
         },
         "fd-qwen3.8-27b-smallC": {
-          "name": "Qwen3.8 27B (Newer Frameworks \u2022 Low Context)",
+          "name": "Qwen3.8 27B (Newer Frameworks • Low Context)",
           "tool_call": true,
           "limit": {
             "context": 32768,
@@ -91,7 +91,7 @@
           }
         },
         "fd-qwen3.8-27b-bigC": {
-          "name": "Qwen3.8 27B (Newer Frameworks \u2022 High Context)",
+          "name": "Qwen3.8 27B (Newer Frameworks • High Context)",
           "tool_call": true,
           "limit": {
             "context": 98304,
@@ -99,7 +99,7 @@
           }
         },
         "fd-qwen4-35b": {
-          "name": "Qwen4 35B-A3B (Fast MoE \u2022 54 t/s)",
+          "name": "Qwen4 35B-A3B (Fast MoE • 54 t/s)",
           "tool_call": true,
           "limit": {
             "context": 32768,
@@ -115,7 +115,7 @@
           }
         },
         "fd-ornith1.5-35b-smallC": {
-          "name": "Ornith 1.5 35B-A3B (Agentic \u2022 Small Context)",
+          "name": "Ornith 1.5 35B-A3B (Agentic • Small Context)",
           "tool_call": true,
           "limit": {
             "context": 16384,
@@ -123,7 +123,7 @@
           }
         },
         "fd-ornith1.5-35b-bigC": {
-          "name": "Ornith 1.5 35B-A3B (Agentic \u2022 Big Context)",
+          "name": "Ornith 1.5 35B-A3B (Agentic • Big Context)",
           "tool_call": true,
           "limit": {
             "context": 98304,
@@ -139,7 +139,7 @@
           }
         },
         "fd-devstral-small-2-24b": {
-          "name": "Devstral Small 2 24B (Heavy Refactor \u2022 64K)",
+          "name": "Devstral Small 2 24B (Heavy Refactor • 64K)",
           "tool_call": true,
           "limit": {
             "context": 65536,
@@ -147,7 +147,7 @@
           }
         },
         "fd-ornith-35b": {
-          "name": "Ornith 1 35B (8K Context \u2022 72 t/s)",
+          "name": "Ornith 1 35B (8K Context • 72 t/s)",
           "tool_call": true,
           "limit": {
             "context": 8192,
@@ -155,7 +155,7 @@
           }
         },
         "fd-gemma4-12b": {
-          "name": "Gemma 4 12B (Dense \u2022 41 t/s)",
+          "name": "Gemma 4 12B (Dense • 41 t/s)",
           "tool_call": true,
           "limit": {
             "context": 32768,
@@ -163,7 +163,7 @@
           }
         },
         "fd-qwen3.5-9b": {
-          "name": "Qwen 3.5 9B (Fast \u2022 57 t/s)",
+          "name": "Qwen 3.5 9B (Fast • 57 t/s)",
           "tool_call": true,
           "limit": {
             "context": 32768,

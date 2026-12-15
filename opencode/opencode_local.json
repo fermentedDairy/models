@@ -6,7 +6,7 @@
     "subagent_depth": 6
   },
   "plugins": [
-    "/home/edward-cheesman/opencode-v2-lsp-support"
+    "~/opencode-v2-lsp-support"
   ],
   "lsp": {
     "kotlin-lsp": {
