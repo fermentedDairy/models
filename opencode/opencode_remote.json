@@ -60,7 +60,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "Ollama (smarty pants)",
       "options": {
-        "baseURL": "http://127.0.0.1:11434/ollama/v1"
+        "baseURL": "http://127.0.0.1:11434/v1"
       },
       "models": {
         "fd-qwen3-coder-30b": {
