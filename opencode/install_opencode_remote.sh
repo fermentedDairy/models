@@ -59,14 +59,33 @@ require_root_or_sudo() {
     echo "This script must run as root or with sudo available." >&2
     exit 1
   fi
-  if ! sudo -n true 2>/dev/null && [[ -t 0 ]]; then :; fi
-  return 0
+  # Confirm we can actually use passwordless sudo, since the first real write
+  # happens later in detection. Fail fast with a clear message instead of an
+  # unexpected 'sudo: authenticate' prompt mid-run.
+  if ! sudo -n true 2>/dev/null; then
+    echo "Passwordless sudo is required (this script writes to /etc)." >&2
+    echo "Run it either as root (./install_opencode_remote.sh) or via sudo without a password set up for NOPASSWD." >&2
+    exit 1
+  fi
 }
 
 # ---------------------------------------------------------------------------
 # Pre-flight checks
 # ---------------------------------------------------------------------------
+# Resolve who owns the interactive session so we can find the opencode install
+# under their home dir, even after sudo has reset $HOME to /root. SUDO_USER is
+# only exported when run via sudo; when run as root directly it is unset.
+resolve_session_user() {
+  if [[ -n "${SUDO_USER:-}" ]]; then
+    echo "$SUDO_USER"
+  elif id "$(id -un)" >/dev/null 2>&1 && [[ ${EUID:-$(id -u)} -eq 0 ]]; then
+    # Running as real root with no SUDO_USER: fall back to the uid->name map.
+    getent passwd "$(id -u)" | awk -F: '{print $1}' || true
+  fi
+}
+
 require_root_or_sudo
+SESSION_USER="$(resolve_session_user)"
 
 BIND_IP="${OPENCODE_BIND_IP:-${1:-}}"
 if [[ -z "$BIND_IP" ]]; then
@@ -78,12 +97,29 @@ if [[ -z "$BIND_IP" ]]; then
   exit 1
 fi
 
-OPCODE_BIN="${HOME}/.opencode/bin/opencode"
-if [[ ! -x "$OPCODE_BIN" ]]; then
-  echo "OpenCode binary not found at: $OPCODE_BIN" >&2
-  echo "Install it there, or set HOME correctly before running this script." >&2
+# Locate the opencode binary under the session owner's home (~/.opencode/bin/).
+OPCODE_HOME_DIR=""
+for candidate_owner in ${SESSION_USER:-} root; do
+  owner_home=""
+  if command -v getent >/dev/null 2>&1; then
+    owner_home="$(getent passwd "$candidate_owner" 2>/dev/null | awk -F: '{print $6}')"
+  fi
+  [[ -z "$owner_home" ]] && continue
+  if [[ ! -d "$owner_home/.opencode/bin" ]]; then
+    # Directories may exist but be unreadable without sudo; try via sudo ls.
+    if sudo test -d "$owner_home/.opencode/bin" 2>/dev/null; then :; else continue; fi
+  fi
+  OPCODE_HOME_DIR="$owner_home/.opencode/bin"
+  break
+done
+
+[[ -z "$OPCODE_HOME_DIR" ]] && { echo "Could not locate ~/.opencode/bin for any user (checked: ${SESSION_USER:-<none>} root)." >&2; }
+if [[ ! -x "$OPCODE_HOME_DIR/opencode" ]]; then
+  echo "OpenCode binary not found at: $OPCODE_HOME_DIR/opencode" >&2
+  echo "Install it there, or run as the user who owns the opencode install." >&2
   exit 1
 fi
+OPCODE_BIN="$OPCODE_HOME_DIR/opencode"
 
 mkdir -p "$(dirname "$PASSWORD_ENV")"
 
@@ -105,8 +141,8 @@ rm -f "$TMP_ENV"
 
 # ---------------------------------------------------------------------------
 # Build and install the systemd unit.
-# Note: systemd does NOT expand ~ in ExecStart, so we use the absolute path
-# above ($HOME resolved here at deploy time).
+# Note: systemd does NOT expand ~ in ExecStart, so we install the absolute path
+# resolved above via getent passwd at deploy time.
 # ---------------------------------------------------------------------------
 read -r -d '' UNIT <<EOF
 [Unit]
