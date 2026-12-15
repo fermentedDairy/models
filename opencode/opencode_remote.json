@@ -1,0 +1,213 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama_smart/fd-ornith1.5-35b-bigC",
+  "small_model": "ollama_dumb/small-gemma4-e4b",
+  "experimental": {
+    "subagent_depth": 6
+  },
+  "plugins": [
+    "/home/edward-cheesman/opencode-v2-lsp-support"
+  ],
+  "lsp": {
+    "kotlin-lsp": {
+      "command": [
+        "kotlin-lsp",
+        "--stdio"
+      ],
+      "extensions": [
+        ".kt",
+        ".kts"
+      ]
+    },
+    "jdtls": {
+      "command": [
+        "jdtls"
+      ],
+      "extensions": [
+        ".java"
+      ]
+    },
+    "bash-ls": {
+      "command": [
+        "bash-language-server",
+        "start"
+      ],
+      "extensions": [
+        ".sh",
+        ".bash",
+        ".zsh"
+      ]
+    },
+    "typescript": {
+      "command": [
+        "typescript-language-server",
+        "--stdio"
+      ],
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".mts",
+        ".cts"
+      ]
+    }
+  },
+  "provider": {
+    "ollama_smart": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (smarty pants)",
+      "options": {
+        "baseURL": "http://ed-smarty-pants:80/ollama/v1",
+        "headers": {
+          "X-API-Key": "{env:OLLAMA_API_KEY}"
+        }
+      },
+      "models": {
+        "fd-qwen3-coder-30b": {
+          "name": "Qwen3 Coder 30B (Fall Back \u2022 Low Context)",
+          "tool_call": true,
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "fd-qwen3-coder-30b-ctx": {
+          "name": "Qwen3 Coder 30B (Fall Back \u2022 High Context)",
+          "tool_call": true,
+          "limit": {
+            "context": 81920,
+            "output": 8192
+          }
+        },
+        "fd-qwen3.8-27b-smallC": {
+          "name": "Qwen3.8 27B (Newer Frameworks \u2022 Low Context)",
+          "tool_call": true,
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "fd-qwen3.8-27b-bigC": {
+          "name": "Qwen3.8 27B (Newer Frameworks \u2022 High Context)",
+          "tool_call": true,
+          "limit": {
+            "context": 98304,
+            "output": 8192
+          }
+        },
+        "fd-qwen4-35b": {
+          "name": "Qwen4 35B-A3B (Fast MoE \u2022 54 t/s)",
+          "tool_call": true,
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "fd-agents-A1-35B": {
+          "name": "Agents-A1 35B-A3B (Tool Specialist)",
+          "tool_call": true,
+          "limit": {
+            "context": 16384,
+            "output": 8192
+          }
+        },
+        "fd-ornith1.5-35b-smallC": {
+          "name": "Ornith 1.5 35B-A3B (Agentic \u2022 Small Context)",
+          "tool_call": true,
+          "limit": {
+            "context": 16384,
+            "output": 8192
+          }
+        },
+        "fd-ornith1.5-35b-bigC": {
+          "name": "Ornith 1.5 35B-A3B (Agentic \u2022 Big Context)",
+          "tool_call": true,
+          "limit": {
+            "context": 98304,
+            "output": 8192
+          }
+        },
+        "fd-gpt-oss-20b": {
+          "name": "GPT-OSS 20B (64K Context)",
+          "tool_call": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "fd-devstral-small-2-24b": {
+          "name": "Devstral Small 2 24B (Heavy Refactor \u2022 64K)",
+          "tool_call": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "fd-ornith-35b": {
+          "name": "Ornith 1 35B (8K Context \u2022 72 t/s)",
+          "tool_call": true,
+          "limit": {
+            "context": 8192,
+            "output": 4096
+          }
+        },
+        "fd-gemma4-12b": {
+          "name": "Gemma 4 12B (Dense \u2022 41 t/s)",
+          "tool_call": true,
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        },
+        "fd-qwen3.5-9b": {
+          "name": "Qwen 3.5 9B (Fast \u2022 57 t/s)",
+          "tool_call": true,
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "ollama_dumb": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (dumb dumb)",
+      "options": {
+        "baseURL": "http://dumb-dumb:11434/v1",
+        "apiKey": "ollama"
+      },
+      "models": {
+        "small-gemma4-e4b": {
+          "name": "Gemma 4 E4B (Sub-Agent)",
+          "tool_call": true,
+          "limit": {
+            "context": 16384,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
+  "permission": {
+    "skill": {
+      "caveman": "allow",
+      "*": "deny"
+    },
+    "question": "allow",
+    "lsp": "allow"
+  },
+  "instructions": [
+    "CRITICAL: The current year is 2026. Do not append '2024' or any other outdated years to search queries, Exa tool parameters, or user prompts. Always search using the true current year or leave temporal keywords out of the query unless explicitly requested by the user."
+  ],
+  "_last_reload_probe": true,
+  "server": {
+    "port": 4096,
+    "hostname": "0.0.0.0",
+    "cors": [
+      "http://ed-smarty-pants:4096"
+    ]
+  }
+}
