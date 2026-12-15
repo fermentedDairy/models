@@ -97,29 +97,29 @@ if [[ -z "$BIND_IP" ]]; then
   exit 1
 fi
 
-# Locate the opencode binary under the session owner's home (~/.opencode/bin/).
-OPCODE_HOME_DIR=""
-for candidate_owner in ${SESSION_USER:-} root; do
+# Locate the opencode binary under ~/.opencode/bin/ for whoever we are right now.
+# We include SUDO_USER AND the current uid so this works whether invoked with or
+# without sudo (under sudo, effective user is root/SUDO_USER; plain ./script runs
+# still need to find their own home dir). Deduped and checked in order of most
+# likely match first.
+mapfile -t OWNERS < <(printf '%s\n' "${SUDO_USER:-}" "$(id -un)" root | grep -v '^$' | awk '!seen[$0]++')
+
+OPCODE_BIN=""
+for owner in "${OWNERS[@]}"; do
   owner_home=""
-  if command -v getent >/dev/null 2>&1; then
-    owner_home="$(getent passwd "$candidate_owner" 2>/dev/null | awk -F: '{print $6}')"
+  if command -v getent >/dev/null 2>&1 && h="$(getent passwd "$owner" 2>/dev/null | awk -F: '{print $6}')"; then
+    owner_home="$h"
   fi
   [[ -z "$owner_home" ]] && continue
-  if [[ ! -d "$owner_home/.opencode/bin" ]]; then
-    # Directories may exist but be unreadable without sudo; try via sudo ls.
-    if sudo test -d "$owner_home/.opencode/bin" 2>/dev/null; then :; else continue; fi
-  fi
-  OPCODE_HOME_DIR="$owner_home/.opencode/bin"
-  break
+  b="$owner_home/.opencode/bin/opencode"
+  if [[ -x "$b" ]]; then OPCODE_BIN="$b"; break; fi
 done
 
-[[ -z "$OPCODE_HOME_DIR" ]] && { echo "Could not locate ~/.opencode/bin for any user (checked: ${SESSION_USER:-<none>} root)." >&2; }
-if [[ ! -x "$OPCODE_HOME_DIR/opencode" ]]; then
-  echo "OpenCode binary not found at: $OPCODE_HOME_DIR/opencode" >&2
-  echo "Install it there, or run as the user who owns the opencode install." >&2
+if [[ -z "$OPCODE_BIN" ]]; then
+  echo "OpenCode binary not found under ~/.opencode/bin/ for any of: ${OWNERS[*]}" >&2
+  echo "Known installs: $(compgen -G '/home/*/.opencode/bin/opencode /root/.opencode/bin/opencode' 2>/dev/null || true)" >&2
   exit 1
 fi
-OPCODE_BIN="$OPCODE_HOME_DIR/opencode"
 
 mkdir -p "$(dirname "$PASSWORD_ENV")"
 
@@ -144,7 +144,10 @@ rm -f "$TMP_ENV"
 # Note: systemd does NOT expand ~ in ExecStart, so we install the absolute path
 # resolved above via getent passwd at deploy time.
 # ---------------------------------------------------------------------------
-read -r -d '' UNIT <<EOF
+# NB: `read -d ''` returns exit code 1 at EOF without finding a NUL byte, which
+# happens for every heredoc. The `|| true` prevents set -e from aborting here;
+# the UNIT variable is fully populated by that point.
+IFS= read -r -d '' UNIT <<EOF || true
 [Unit]
 Description=OpenCode remote server
 After=network.target
