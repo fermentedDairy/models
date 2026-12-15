@@ -9,8 +9,8 @@
 #     you want to do casually against an already-in-use box.
 #   * Writes /etc/opencode/password.env (root-owned, mode 600) so the pinned
 #     password survives reboots. Nothing plaintext ever goes into git.
-#   * Installs a dedicated systemd service that runs opencode in foreground:
-#       - as an unprivileged user (`opencode`), never root
+#   * Installs a dedicated systemd service that runs opencode in foreground as
+#     whoever owns the opencode install (never root):
 #       - bound to a private IP only (LAN-reachable, not public-facing)
 #       - port 4096 by default
 # Then enables + starts it and prints how other devices on your LAN connect.
@@ -27,8 +27,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SERVICE_NAME="opencode.service"
 UNIT_FILE="/etc/systemd/system/${SERVICE_NAME}"
 PASSWORD_ENV="/etc/opencode/password.env"
-OPCODE_USER="opencode"
-OPCODE_GROUP="opencode"
 DEFAULT_PORT="${OPENCODE_PORT:-4096}"
 
 # Prefer openssl when available; fall back to /dev/urandom so the script still
@@ -72,20 +70,7 @@ require_root_or_sudo() {
 # ---------------------------------------------------------------------------
 # Pre-flight checks
 # ---------------------------------------------------------------------------
-# Resolve who owns the interactive session so we can find the opencode install
-# under their home dir, even after sudo has reset $HOME to /root. SUDO_USER is
-# only exported when run via sudo; when run as root directly it is unset.
-resolve_session_user() {
-  if [[ -n "${SUDO_USER:-}" ]]; then
-    echo "$SUDO_USER"
-  elif id "$(id -un)" >/dev/null 2>&1 && [[ ${EUID:-$(id -u)} -eq 0 ]]; then
-    # Running as real root with no SUDO_USER: fall back to the uid->name map.
-    getent passwd "$(id -u)" | awk -F: '{print $1}' || true
-  fi
-}
-
 require_root_or_sudo
-SESSION_USER="$(resolve_session_user)"
 
 BIND_IP="${OPENCODE_BIND_IP:-${1:-}}"
 if [[ -z "$BIND_IP" ]]; then
@@ -101,10 +86,14 @@ fi
 # We include SUDO_USER AND the current uid so this works whether invoked with or
 # without sudo (under sudo, effective user is root/SUDO_USER; plain ./script runs
 # still need to find their own home dir). Deduped and checked in order of most
-# likely match first.
+# likely match first. The owner whose home contains the binary becomes the
+# service User= below (Option B): running OpenCode as its own owner avoids every
+# cross-user permission/traversal problem that a separate unprivileged user would
+# hit when systemd tries to exec the binary out of someone else's home dir.
 mapfile -t OWNERS < <(printf '%s\n' "${SUDO_USER:-}" "$(id -un)" root | grep -v '^$' | awk '!seen[$0]++')
 
 OPCODE_BIN=""
+SERV_OWNER=""
 for owner in "${OWNERS[@]}"; do
   owner_home=""
   if command -v getent >/dev/null 2>&1 && h="$(getent passwd "$owner" 2>/dev/null | awk -F: '{print $6}')"; then
@@ -112,23 +101,16 @@ for owner in "${OWNERS[@]}"; do
   fi
   [[ -z "$owner_home" ]] && continue
   b="$owner_home/.opencode/bin/opencode"
-  if [[ -x "$b" ]]; then OPCODE_BIN="$b"; break; fi
+  if [[ -x "$b" ]]; then OPCODE_BIN="$b"; SERV_OWNER="$owner"; break; fi
 done
 
-if [[ -z "$OPCODE_BIN" ]]; then
+if [[ -z "$OPCODE_BIN" || -z "$SERV_OWNER" ]]; then
   echo "OpenCode binary not found under ~/.opencode/bin/ for any of: ${OWNERS[*]}" >&2
   echo "Known installs: $(compgen -G '/home/*/.opencode/bin/opencode /root/.opencode/bin/opencode' 2>/dev/null || true)" >&2
   exit 1
 fi
 
 mkdir -p "$(dirname "$PASSWORD_ENV")"
-
-# Ensure the unprivileged service user exists (idempotent).
-if ! id "$OPCODE_USER" >/dev/null 2>&1; then
-  sudo groupadd --system "$OPCODE_GROUP" 2>/dev/null || true
-  sudo useradd   --system --gid "$OPCODE_GROUP" --home-dir /home/"$OPCODE_USER" \
-                 --create-home --shell /usr/sbin/nologin "$OPCODE_USER"
-fi
 
 # ---------------------------------------------------------------------------
 # Generate fresh password + write durable env drop-in (atomic-ish via temp file)
@@ -154,8 +136,8 @@ After=network.target
 
 [Service]
 Type=simple
-User=${OPCODE_USER}
-Group=${OPCODE_GROUP}
+User=${SERV_OWNER}
+Group=${SERV_OWNER}
 EnvironmentFile=${PASSWORD_ENV}
 ExecStart=${OPCODE_BIN} serve --port ${DEFAULT_PORT} --hostname ${BIND_IP}
 Restart=on-failure
@@ -196,7 +178,7 @@ echo "==============================================================
 --------------------------------------------------------------
  Service : ${SERVICE_NAME}
  Bind    : http://${BIND_IP}:${DEFAULT_PORT}   (LAN only)
- User    : ${OPCODE_USER}
+  User    : ${SERV_OWNER}          <-- owns the opencode install; never root
  Password: ${PASSWORD}          <-- save this; it signs everyone out on next run
  Env file: ${PASSWORD_ENV}  (root, mode 600)
  Unit    : ${UNIT_FILE}
