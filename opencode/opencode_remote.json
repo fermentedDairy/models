@@ -60,10 +60,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "Ollama (smarty pants)",
       "options": {
-        "baseURL": "http://ed-smarty-pants:80/ollama/v1",
-        "headers": {
-          "X-API-Key": "{env:OLLAMA_API_KEY}"
-        }
+        "baseURL": "http://127.0.0.1:11434/ollama/v1"
       },
       "models": {
         "fd-qwen3-coder-30b": {
