@@ -171,7 +171,7 @@
           "name": "Muse Glimmer 1.5 30B (Deep Reasoning • High Context)",
           "tool_call": true,
           "limit": {
-            "context": 65536,
+            "context": 98304,
             "output": 16384
           }
         },
@@ -179,7 +179,7 @@
           "name": "Muse Glimmer 1.5 30B Vision (Reasoning + Images • High Context)",
           "tool_call": true,
           "limit": {
-            "context": 65536,
+            "context": 98304,
             "output": 16384
           }
         }
