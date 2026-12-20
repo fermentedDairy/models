@@ -4,9 +4,12 @@ FROM muse-glimmer-1.5:30b
 PARAMETER temperature 1.0
 PARAMETER top_p 0.95
 PARAMETER top_k 64
+PARAMETER min_p 0.05
 
-# Context window sized for 24GB VRAM with OLLAMA_KV_CACHE_TYPE=q8_0
+# Hardware & Batch Tuning
+# q8_0 KV cache is set globally via OLLAMA_KV_CACHE_TYPE
 PARAMETER num_ctx 131072
+PARAMETER num_batch 512
 
 # Keep output generous for multi-file diffs / agentic reasoning turns
 PARAMETER num_predict 16384
