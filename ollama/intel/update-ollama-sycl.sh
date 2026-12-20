@@ -38,6 +38,16 @@ else
     source "$ONEAPI_ENV" --force
     set -u
 
+    # Ensure compiler binaries are on PATH even if setvars.sh skips them
+    export PATH="/opt/intel/oneapi/compiler/2026.2/bin:$PATH"
+    ICX="/opt/intel/oneapi/compiler/2026.2/bin/icx"
+    ICPX="/opt/intel/oneapi/compiler/2026.2/bin/icpx"
+
+    if [[ ! -x "$ICX" || ! -x "$ICPX" ]]; then
+        echo "ERROR: icx or icpx not executable at /opt/intel/oneapi/compiler/2026.2/bin/"
+        exit 1
+    fi
+
     cmake -S "$BUILD_TMP/llama/server" -B "$BUILD_TMP/llama/server/build" \
         -DCMAKE_C_COMPILER=icx \
         -DCMAKE_CXX_COMPILER=icpx \
