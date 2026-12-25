@@ -1,4 +1,4 @@
-FROM hf.co/unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL
+FROM fermentedDairy/muse-glimmer1.5-30B
 
 # Meta's published sampling defaults — do NOT run greedy (temperature 0)
 PARAMETER temperature 1.0
