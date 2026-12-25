@@ -1,0 +1,3 @@
+FROM fd-muse-glimmer1.5-30B-base
+
+PARAMETER num_ctx 131072
