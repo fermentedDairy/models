@@ -1,0 +1,2 @@
+FROM hf.co/fermentedDairy/Muse-Glimmer-1.5-30B-GGUF-Text-Only-MTP:UD-Q4_K_XL
+DRAFT ./dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf
